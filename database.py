@@ -19,3 +19,9 @@ def get_products_from_category(category: int):
         "SELECT id, name FROM products WHERE id_category=?", (category,)
     ).fetchall()
     return products
+
+
+def get_detail_product(id: int):
+    cursor = get_connection()
+    products = cursor.execute("SELECT * FROM products WHERE id=?", (id,)).fetchone()
+    return products

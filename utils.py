@@ -1,8 +1,8 @@
 def extract_category_id(data: str) -> int:
     """Извлекает ID категории из callback-данных."""
-    if data.startswith("category:"):
+    if ":" in data:
         try:
-            return int(data[len("category:") :])
+            return int(data[data.index(":") + 1 :])
         except ValueError:
             return None
     return None
